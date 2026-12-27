@@ -224,6 +224,7 @@ import Percolator.Matchers.Audit.MatchersAll
 import Percolator.Matchers.Audit.PropAmmWithCore
 import Percolator.Matchers.Audit.MatcherTrade
 import Percolator.Matchers.Audit.PropAmmTrade
+import Percolator.Matchers.Audit.LimitBookTrade
 import Percolator.Matchers.Proofs.CalleeRan
 import Percolator.Matchers.Proofs.MatcherTrade
 import Percolator.Matchers.Proofs.PropAmmTrade
