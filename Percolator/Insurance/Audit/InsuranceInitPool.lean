@@ -47,7 +47,7 @@ def authority : Pubkey :=
     nor the address of the pool is a deployed program. -/
 def OnChain : Prop := UsualRent d.c.rent ∧ d.payer.old.executable = false ∧ d.pool.old.executable = false
 
-/-- The longest cooldown and the longest delay are 1,512,000 slots, about 7 days. -/
+/-- The longest cooldown and the longest delay are 1,512,000 slots (~3.8 days at 216 ms/slot; ~7 days at 400 ms/slot; wall-clock time is not proved). -/
 def Allowed : Prop :=
   d.metas.length = 7 ∧ d.Distinct ∧ d.ix.size = 17 ∧
   -- the market and its dex are records of the Core that the call names, of their exact sizes

@@ -18,8 +18,8 @@ open Percolator
 /-! ### Constants & Error Codes -/
 
 def DEAD_INS_SHARES    : UInt64 := 1_000              -- locked dead shares (anti-inflation, totalShares > 0)
-def MAX_COOLDOWN_SLOTS : UInt64 := 1_512_000          -- ≈ 7 days at 400ms/slot
-def MAX_WITHDRAW_DELAY_SLOTS : UInt64 := MAX_COOLDOWN_SLOTS -- ≈ 7 days at 400ms/slot
+def MAX_COOLDOWN_SLOTS : UInt64 := 1_512_000          -- 1,512,000 slots (~3.8d at 216ms/slot; ~7d at 400ms/slot)
+def MAX_WITHDRAW_DELAY_SLOTS : UInt64 := MAX_COOLDOWN_SLOTS -- 1,512,000 slots (~3.8d at 216ms/slot; ~7d at 400ms/slot)
 
 def EVT_INS_INIT     : UInt64 := 51
 def EVT_INS_DEPOSIT  : UInt64 := 52

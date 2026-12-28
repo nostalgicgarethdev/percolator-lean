@@ -5,15 +5,16 @@ import Percolator.Records
 
 Core computes funding itself; the price key sends only the price. The **premium** of a market says how far people
 trade from the mark: above it longs pay, below it shorts pay. Every trade that opens or hands over contracts moves it
-(`Trade` sentence 8), and a price update charges it (`Cranks`, Op 4). A premium of the whole market for eight hours is
-charged as such: 1% of premium is 1% of the mark in eight hours, and in proportion for a shorter time. Example: the
-premium is 0.1%, as when people keep trading 0.1% above the mark. Then somebody who is long $10,000 pays $10 in eight
-hours to the shorts.
+(`Trade` sentence 8), and a price update charges it (`Cranks`, Op 4). A premium of the whole market for 72,000 slots
+(`SLOTS_PER_8H`) is charged as such: 1% of premium is 1% of the mark per 72,000 slots, and in proportion for fewer
+slots. Example: the premium is 0.1%, as when people keep trading 0.1% above the mark. Then somebody who is long $10,000
+pays $10 per 72,000 slots to the shorts. (At ~216 ms/slot on mainnet, 72,000 slots is about 4.32 hours, not 8 hours;
+wall-clock slot time varies and is not part of what is proved.)
 
 So who sends price updates, and how often, does not change what is owed: what a premium adds up to is counted from the
 slot of its trade, slot by slot, and an update only writes down what it charged.
 
-Two numbers of the market are in the second half of `fundingCfg`: the funding cap, in basis points per eight hours, and
+Two numbers of the market are in the second half of `fundingCfg`: the funding cap, in basis points per 72,000 slots, and
 the fade, in slots. The premium loses the same amount in every slot: the largest premium is gone after the fade. With a
 fade of 0 it never ends: the last trade sets the rate until the next one.
 
@@ -47,7 +48,7 @@ def speed (m : Rec.Market) : Nat := if fadeSlots m = 0 then 0 else top m / fadeS
 def size (m : Rec.Market) (i : Nat) : Nat := (premium m).natAbs - speed m * i
 /-- The premium as it is at `slot`. -/
 def premiumAt (m : Rec.Market) (slot : Nat) : Int := (premium m).sign * size m (slot - m.premiumSlot.toNat)
-/-- A price update counts at most ten times eight hours since the last one. -/
+/-- A price update counts at most ten funding windows (720,000 slots) since the last one. -/
 def counted (m : Rec.Market) (slot : Nat) : Nat :=
   m.lastOracleSlot.toNat + min (slot - m.lastOracleSlot.toNat) (SLOTS_PER_8H.toNat * 10)
 /-- What is owed at `slot`: what was written down, and the premium of every slot since then. "Then" is the later of the

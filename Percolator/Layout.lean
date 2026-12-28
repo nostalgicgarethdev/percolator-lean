@@ -24,12 +24,12 @@ def MAX_PRICE        : UInt64 := 1_000_000_000_000      -- $1,000,000 at E6
 def MAX_OI           : UInt64 := 10_000_000_000_000     -- 10,000,000 units at E6
 def MAX_MKT_NOTIONAL : UInt64 := 100_000_000_000_000_000 -- $100B notional cap per market (`8 * 10^17 << 2^64`)
 def MAX_RAW          : UInt64 := 10_000_000_000_000_000 -- 1000x MAX_OI post-ADL rawBasis cap
-def MAX_STALENESS    : UInt64 := 1_512_000          -- longest maxStaleness a market may choose (~1 week at 400ms/slot)
+def MAX_STALENESS    : UInt64 := 1_512_000          -- longest maxStaleness a market may choose (1,512,000 slots; ~3.8d at 216ms/slot, ~7d at 400ms/slot)
 def MAX_LEGS         : UInt64 := 8                  -- max cross-margin legs per Portfolio
-def SLOTS_PER_8H          : UInt64 := 72_000        -- 8 hours at 400ms/slot (Percolator funding normalization window)
+def SLOTS_PER_8H          : UInt64 := 72_000        -- funding normalization window in slots (~4.32h at 216ms/slot; named for 8h at 400ms/slot)
 def PREM_ZERO             : UInt64 := 0x4000000000000000 -- 2^62, the stored premium of 0; above it trades were dearer than the mark
 def PREM_FULL             : UInt64 := 1_000_000_000_000   -- a premium of 100% (10^8 = 1 bps)
-def MAX_FUND_8H_BPS       : UInt64 := 1_000         -- hard cap on maxFunding8hBps (±10% per 8h)
+def MAX_FUND_8H_BPS       : UInt64 := 1_000         -- hard cap on maxFunding8hBps (±10% per 72,000 slots)
 def MAX_PREM_WEIGHT_E6    : UInt64 := 250_000       -- max 25% EWMA weight per single trade (anti-manipulation)
 
 /-! ### Account Type Magics (4-byte little-endian ASCII) -/

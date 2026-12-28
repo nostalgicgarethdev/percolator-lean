@@ -39,7 +39,7 @@ open Percolator.Core.Impl.Settle (least greatest excess)
   q * n - speed * n * (n - 1) / 2
 
 /-- What is owed at `slot`: what was written down, and every slot since the later of the last price update and the
-    trade that set the premium. An update counts at most ten times eight hours. -/
+    trade that set the premium. An update counts at most ten funding windows (720,000 slots). -/
 @[inline] def owedAt (speed premium since owed lastSlot slot : UInt64) : UInt64 :=
   let skip := excess lastSlot since
   -- in this order: `lastSlot + SLOTS_PER_8H * 10` could wrap

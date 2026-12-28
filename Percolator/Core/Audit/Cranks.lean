@@ -36,7 +36,7 @@ and one unit of price is 10,000 units of index (`K_SCALE`). An update that would
 refused; if the price key cannot give any other price, the market goes stale and can only be wound down. Price moves up
 and down cancel in the index while no contract and no unit is opened, closed or taken over (`Price.DownAndUpCancel`,
 without funding); funding in one direction adds up. At the highest price (1,000,000 dollars) and the highest funding
-(10% in eight hours), always in one direction, the room lasts about four years; at 100 dollars, tens of thousands.
+(10% per 72,000 slots), always in one direction, the room lasts about 2.3 years at 216 ms/slot (~4.2 years at 400 ms/slot); at 100 dollars, tens of thousands.
 
 On a side that was cut, one unit's share of a step is not a whole number of index. What is left over is kept for the
 side (`remLong`, `remShort`) and counts at the next price. It belongs to no position and stays in the pool: once the
@@ -58,7 +58,7 @@ def Price.budget (d : Price) : Nat :=
   m.markPrice.toNat * step / 10000
 /-- Owed now, in premium-slots. Above 0 the longs pay. -/
 def Price.owed (d : Price) : Int := Funding.owedAt d.mkt.before d.c.slot.toNat
-/-- Premium-slots for one index unit, times the mark: 10,000 index units are a price unit, 72,000 slots eight hours. -/
+/-- Premium-slots for one index unit, times the mark: 10,000 index units are a price unit, 72,000 slots one funding window (`SLOTS_PER_8H`). -/
 def Price.perUnit : Nat := PREM_FULL.toNat * SLOTS_PER_8H.toNat / K_SCALE.toNat
 /-- The funding that this update charges a long of one coin, in index units: all that is owed, but no more than the
     price move leaves of the step. Nobody holds anything: none. -/

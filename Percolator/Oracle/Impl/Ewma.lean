@@ -29,7 +29,7 @@ open Percolator.Oracle
 
 def MAGIC_EWMA_ORACLE : UInt32 := 0x4F415745 -- "EWAO"
 
-def MAX_MARK_HORIZON_SLOTS : UInt64 := 10_000_000 -- ~46 days at 400ms/slot (overflow-free birth check!)
+def MAX_MARK_HORIZON_SLOTS : UInt64 := 10_000_000 -- 10,000,000 slots (~25d at 216ms/slot; ~46d at 400ms/slot; overflow-free birth check!)
 
 namespace EErr
   def badFeeBudget    : UInt64 := 704

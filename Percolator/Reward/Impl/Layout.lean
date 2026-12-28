@@ -20,7 +20,7 @@ def TAG_REW_AUTH    : UInt32 := 0x6D776572 -- "rewm"
 def MAX_RATE_E6     : UInt64 := 1_000_000_000_000 -- 10^6 target-atoms per 1 quote-atom (at E6 scale)
 def MAX_VIRT_BIDS   : UInt64 := 0x3FFFFFFFFFFFFFFF -- 2^62 - 1 (virtBids + totalBids never bricks StartEpoch)
 def MIN_EPOCH_SLOTS : UInt64 := 32                -- >= 8x Solana K=4 leader window
-def MAX_EPOCH_SLOTS : UInt64 := 216_000           -- ~24h at 400ms/slot
+def MAX_EPOCH_SLOTS : UInt64 := 216_000           -- 216,000 slots (~13h at 216ms/slot; ~24h at 400ms/slot)
 def EVT_EPOCH_START  : UInt64 := 41
 def EVT_SUBMIT_BID   : UInt64 := 42
 def EVT_SETTLE_EPOCH : UInt64 := 43
