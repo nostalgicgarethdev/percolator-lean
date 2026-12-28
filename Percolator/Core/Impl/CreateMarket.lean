@@ -97,6 +97,8 @@ open Create in
       rentTo := ← argPubkey 177 }
     let number ← Dex.q.nextMarketId dex
     check (0 < number) PErr.invalidParams
+    let marketKey ← readKey market
+    check (!(terms.rentTo == marketKey)) PErr.aliasedAccounts
     return ⟨terms, number, ← readKey dex, ← readKey oracle⟩
   compute  := fun s _ => do
     sound s.terms

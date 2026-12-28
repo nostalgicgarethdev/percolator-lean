@@ -52,7 +52,7 @@ theorem marketMade : Leads withDex (createMetas .one authority) [market]
   refine Percolator.Core.Proofs.Story.create_step small_withDex .one authority terms created.dex body
     (by decide +kernel) ?_ ⟨rfl, rfl, by decide⟩ ⟨rfl, rfl, by decide⟩ ⟨by decide +kernel, by decide +kernel⟩
     ⟨by decide +kernel, by decide +kernel⟩ (fun is => is.trans (by decide +kernel)) (by decide +kernel)
-  refine ⟨rfl, ?_, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨rfl, ?_, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals decided
 
 /-! ### Accounts of others come in -/

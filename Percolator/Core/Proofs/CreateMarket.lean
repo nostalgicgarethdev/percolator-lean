@@ -196,15 +196,17 @@ theorem readKey_eval {ι : Type} {l : Nat} (x : Query.Inputs ι) (i : ι) :
   exact rfl
 
 theorem reads_iff (d : Call) (s : Seen) : (create d.c.slot).read.eval d.inputs = .ok s ↔
-    d.ix.size = 209 ∧ d.mint.key = d.dex.before.quoteMint ∧ 0 < d.dex.before.nextMarketId ∧ s = seen d := by
+    d.ix.size = 209 ∧ d.mint.key = d.dex.before.quoteMint ∧ 0 < d.dex.before.nextMarketId ∧
+    d.terms.rentTo ≠ d.market.key ∧ s = seen d := by
   rw [← d.ix_size_iff 209 (by decide)]
   simp only [create]
   query_ok [Rec.Dex.q.quoteMint, Rec.Dex.eval_q.nextMarketId, Query.arg, argPubkey_eval, readKey_eval]
+  simp only [Bool.not_eq_true', beq_eq_false_iff_ne]
   constructor
-  · rintro ⟨size, mint, positive, rfl⟩
-    exact ⟨size, mint.symm, positive, rfl⟩
-  · rintro ⟨size, mint, positive, rfl⟩
-    exact ⟨size, mint.symm, positive, rfl⟩
+  · rintro ⟨size, mint, positive, rentNotMarket, rfl⟩
+    exact ⟨size, mint.symm, positive, rentNotMarket, rfl⟩
+  · rintro ⟨size, mint, positive, rentNotMarket, rfl⟩
+    exact ⟨size, mint.symm, positive, rentNotMarket, rfl⟩
 
 theorem add_ok (a b r : UInt64) : (Scalar.add a b).eval = .ok r ↔ a.toNat + b.toNat < 2 ^ 64 ∧ r = a + b := by
   change (if a.toNat + b.toNat < 2 ^ 64 then Except.ok (a + b) else Except.error Err.arithmeticOverflow) = _ ↔ _
@@ -231,13 +233,13 @@ theorem specs_iff (d : Call) : (∀ p ∈ (create d.c.slot).specs, p.2.Sat d.inp
 theorem meets_iff (d : Call) : d.Meets (create d.c.slot) ↔ d.Allowed := by
   constructor
   · rintro ⟨count, distinct, specs, s, n, read, computed⟩
-    obtain ⟨size, mint, positive, rfl⟩ := (reads_iff d s).mp read
+    obtain ⟨size, mint, positive, rentNotMarket, rfl⟩ := (reads_iff d s).mp read
     obtain ⟨room, rules, _⟩ := (computes_iff d n).mp computed
     obtain ⟨⟨wd, rd⟩, wm, signed, rm⟩ := (specs_iff d).mp specs
-    exact ⟨count, distinct, size, wd, wm, signed, rd, mint, rm, positive, room, rules⟩
-  · rintro ⟨count, distinct, size, wd, wm, signed, rd, mint, rm, positive, room, rules⟩
+    exact ⟨count, distinct, size, wd, wm, signed, rd, mint, rm, positive, room, rules, rentNotMarket⟩
+  · rintro ⟨count, distinct, size, wd, wm, signed, rd, mint, rm, positive, room, rules, rentNotMarket⟩
     exact ⟨count, distinct, (specs_iff d).mpr ⟨⟨wd, rd⟩, wm, signed, rm⟩, _, _,
-      (reads_iff d _).mpr ⟨size, mint, positive, rfl⟩, (computes_iff d _).mpr ⟨room, rules, rfl⟩⟩
+      (reads_iff d _).mpr ⟨size, mint, positive, rentNotMarket, rfl⟩, (computes_iff d _).mpr ⟨room, rules, rfl⟩⟩
 
 theorem met (d : Call) (ok : d.ok) : d.Meets (create d.c.slot) :=
   d.met_routed create routes (safe _) (bounded _) ok
@@ -269,7 +271,7 @@ theorem effect (d : Call) (ok : d.ok) :
     (bounded _) (fun _ _ _ _ => rfl) d.fits ran (show 4 < 2 ^ 64 by decide)
   have target : ∀ i, d.key i = (trailingInputs d.c d.metas d.sg d.ix d.pid (prefixIndex 4 count) 4).key i :=
     fun i => d.key_eq saw i
-  obtain ⟨_, _, _, rfl⟩ := (reads_iff d v).mp read
+  obtain ⟨_, _, _, _, rfl⟩ := (reads_iff d v).mp read
   obtain ⟨_, _, rfl⟩ := (computes_iff d n).mp computed
   have listed : ∀ i : Fin 2, (d.key ((create d.c.slot).targets i),
       ((create d.c.slot).fields i (seen d) d.c.slot (d.dex.before.nextMarketId + 1)).words) ∈
@@ -329,7 +331,7 @@ theorem exactlyAsAsked : ExactlyAsAsked := by
 
 theorem marginCoversFiveMoves : MarginCoversFiveMoves := by
   intro d ok
-  have rules := ((works d).mp ok).2.2.2.2.2.2.2.2.2.2.2
+  have rules := ((works d).mp ok).2.2.2.2.2.2.2.2.2.2.2.1
   simp only [market_is d ok]
   exact rule rules
 

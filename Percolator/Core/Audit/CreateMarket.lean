@@ -80,7 +80,9 @@ def Call.Allowed (d : Call) : Prop :=
   IsRecord d.market.old d.pid Rec.Market.size 0 ∧
   -- the dex still has a number to give, and it is not 0
   0 < d.dex.before.nextMarketId ∧ d.dex.before.nextMarketId.toNat + 1 < 2 ^ 64 ∧
-  Sound d.terms
+  Sound d.terms ∧
+  -- rentTo cannot be the market account itself, so Op 26 CloseMarket can return the rent
+  d.terms.rentTo ≠ d.market.key
 
 /-- 1. Exactly these calls succeed. No other program is called, so nothing else can stop it. -/
 def Works : Prop := (∀ d : Call, d.ok ↔ d.Allowed) ∧ Call.ExactlyThisManyAccounts

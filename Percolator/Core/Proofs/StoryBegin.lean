@@ -61,7 +61,7 @@ theorem to_withMarket : Leads withBoth (createMetas .one priceKey) [market] (Cre
     ⟨rfl, rfl, by decide⟩
     ⟨rfl, rfl, by decide⟩ ⟨by decide +kernel, by decide +kernel⟩ ⟨by decide +kernel, by decide +kernel⟩
     (fun is => is.trans (by decide +kernel)) (by decide +kernel)
-  refine ⟨rfl, ?_, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨rfl, ?_, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals decided
 
 theorem small_withMarket : Small withMarket := small_of (by decide +kernel)

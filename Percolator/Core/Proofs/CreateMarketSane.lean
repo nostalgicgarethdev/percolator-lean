@@ -139,7 +139,7 @@ theorem keepsSane (d : Call) (ok : d.ok) (dex : Pubkey) (sane : Positions.Sane d
   refine sane_new sane fresh none_ ?_ (exactlyAsAsked d ok).2.1.1 (fun isDex => ?_) (fun k ne => ?_)
       (Percolator.DexSol.later d ok)
   · rw [show marketAt d.after d.market.key = _ from market_is d ok]
-    exact ⟨new_limits allowed.2.2.2.2.2.2.2.2.2.2.2 _ _ _ _
+    exact ⟨new_limits allowed.2.2.2.2.2.2.2.2.2.2.2.1 _ _ _ _
       (UInt64.pos_iff_ne_zero.mp allowed.2.2.2.2.2.2.2.2.2.1), Nat.zero_le _⟩
   · by_cases e : dex = d.dex.key
     · subst e

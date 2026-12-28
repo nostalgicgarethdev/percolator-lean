@@ -24,7 +24,7 @@ theorem to_withSecond : Leads annOut (createMetas .two priceKey) [second] (Creat
     (fun is => is.trans (by decide +kernel)) (by
       simp only [withSecond, Story.marketOf, marketWith, poolWords, market_read]
       exact of_numbers (by decide +kernel))
-  refine ⟨rfl, ?_, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨rfl, ?_, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals decided
 
 theorem third_record : repriced 1011 1000000 4611686018427387904 4611686028427387904 4611686008427387904
